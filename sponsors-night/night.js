@@ -10,7 +10,7 @@ const EVENTS = {
     title: "Reveal of the Top 20 | Binibining Sindangan 2026",
     start: "2026-12-01T18:00:00+08:00", // 6:00 PM Philippine Time
     end: "2026-12-01T21:00:00+08:00",   // assumed 3 hours; adjust if needed
-    location: "Municipal Grounds, Sindangan, Zamboanga del Norte",
+    location: "Municipal Ground, Sindangan, Zamboanga del Norte",
     description:
       "Presentation of the Official Top 20 Candidates: Sashing, Drawing of Lots, Contract Signing and Press Conference.\n" +
       "Attire: Formal.\n" +
@@ -21,7 +21,7 @@ const EVENTS = {
     title: "Sponsors' Night | Binibining Sindangan 2026",
     start: "2026-12-15T19:00:00+08:00", // 7:00 PM Philippine Time
     end: "2026-12-15T22:00:00+08:00",   // assumed 3 hours; adjust if needed
-    location: "Municipal Building, Sindangan, Zamboanga del Norte",
+    location: "3rd Floor, Municipal Building (beside the Mayor's Office), Sindangan, Zamboanga del Norte",
     description:
       "Sponsors' Night with the Lovely 20 candidates.\n" +
       "Dress code: Modern Cocktail Elegance (Burgundy, Champagne, Taupe, Navy, Charcoal or Classic Black).\n" +
