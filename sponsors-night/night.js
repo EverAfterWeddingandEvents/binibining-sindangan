@@ -13,7 +13,7 @@ const EVENTS = {
     location: "Municipal Ground, Sindangan, Zamboanga del Norte",
     description:
       "Christmas Lights On Ceremony, and the Sashing and Public Presentation of the Official Top 20 Candidates.\n" +
-      "Program: Holy Mass (4:00 to 5:00 PM); Christmas Lights On 2026 Ceremony (6:30 PM); Top 20 Production Number, Public Presentation and Sashing, Grand Fireworks Display, Dinner, Media Conference and Contract Signing.\n" +
+      "Program: Holy Mass (4:00 to 5:00 PM); Christmas Lights On 2026 Ceremony (6:30 PM); Official Reveal of Candidates: Grand Reveal and Sashing Ceremony, Official Candidate Presentation, Grand Countdown and Fireworks Display, Official Contract Signing, Press Conference and Closing Remarks.\n" +
       "Attire: Formal.\n" +
       "Contact: (0915) 227 6737 / (065) 917 8385",
   },
