@@ -8,7 +8,7 @@ const EVENTS = {
   reveal: {
     name: "Reveal of the Top 20",
     title: "Reveal of the Top 20 | Binibining Sindangan 2026",
-    start: "2026-12-01T18:00:00+08:00", // 6:00 PM Philippine Time
+    start: "2026-12-01T16:00:00+08:00", // 4:00 PM Philippine Time
     end: "2026-12-01T21:00:00+08:00",   // assumed 3 hours; adjust if needed
     location: "Municipal Ground, Sindangan, Zamboanga del Norte",
     description:
