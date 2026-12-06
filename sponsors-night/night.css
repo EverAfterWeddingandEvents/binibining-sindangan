@@ -53,6 +53,26 @@
 .program__mc b { display: block; font: 400 1.15rem/1.3 var(--display); color: var(--gold-light); }
 .program__mc small { font-size: .76rem; font-style: italic; color: var(--muted); }
 
+/* Hosts of the evening */
+.hosts {
+  margin-top: 12px;
+  padding: 22px 18px 24px;
+  text-align: center;
+  border: 1px solid rgba(233, 196, 106, .38);
+  border-radius: 14px;
+  background:
+    radial-gradient(80% 90% at 50% 0%, rgba(233, 196, 106, .12), transparent 70%),
+    linear-gradient(180deg, rgba(143, 15, 28, .3), rgba(18, 4, 10, .6));
+}
+.hosts__label { font-size: .66rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+.hosts ul { display: grid; gap: 18px; margin: 16px 0 0; padding: 0; list-style: none; }
+.hosts small { display: block; font-size: .78rem; color: var(--muted); }
+.hosts b { display: block; margin-top: 4px; font: 400 clamp(1.3rem, 5.6vw, 1.6rem)/1.2 var(--display); letter-spacing: .06em; text-transform: uppercase; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (min-width: 560px) {
+  .hosts ul { grid-template-columns: 1fr 1fr; gap: 0; }
+  .hosts li + li { border-left: 1px solid rgba(233, 196, 106, .28); }
+}
+
 /* Dress code */
 .dress {
   margin-top: 22px;
@@ -65,6 +85,40 @@
 .dress h3 { margin: 6px 0 12px; font: 400 clamp(1.4rem, 6vw, 1.9rem)/1.2 var(--display); }
 .dress p { max-width: 50ch; margin: 0 auto; color: var(--text); font-size: .95rem; }
 .dress p + p { margin-top: .7em; }
+
+/* Attire inspiration: two strips of looks to swipe through, captioned with their colors */
+.looks { margin-top: 26px; padding-top: 22px; border-top: 1px solid rgba(233, 196, 106, .22); }
+.looks__title { font: 400 1.25rem/1.3 var(--display) !important; color: var(--gold-light) !important; }
+.looks__label { margin-top: 18px !important; font-size: .64rem !important; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--gold) !important; }
+.looks__row {
+  display: flex;
+  gap: 10px;
+  margin: 12px calc(-1 * clamp(22px, 5vw, 34px)) 0;
+  padding: 0 clamp(22px, 5vw, 34px) 6px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: clamp(22px, 5vw, 34px);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.looks__row::-webkit-scrollbar { display: none; }
+.looks__row::before, .looks__row::after { content: ""; margin: auto; }
+.looks__row:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+.looks__row li { flex: none; width: clamp(128px, 38vw, 176px); scroll-snap-align: start; }
+.looks__row figure { margin: 0; }
+.looks__row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(233, 196, 106, .45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .45);
+}
+.looks__row figcaption { margin-top: 8px; font-size: .66rem; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
 .dress__motto { font: 400 1.15rem/1.4 var(--display); color: var(--gold-light) !important; margin-top: 20px !important; }
 
 .swatches {
