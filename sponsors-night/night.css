@@ -1,6 +1,7 @@
 /* =========================================================
-   Binibining Sindangan 2026 — Reveal of the Top 20 & Sponsors' Night
+   Binibining Sindangan 2026 — Sponsors' Night, with photographs from the Reveal
    Only what this page adds on top of ../styles.css
+   (the coronation pages also load this file for the program and dress code panels)
    ========================================================= */
 
 .event + .event { padding-top: 12px; }
@@ -86,6 +87,194 @@
   box-shadow: 0 6px 16px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .18);
 }
 
+/* ---------- Photographs from the Reveal ----------
+   Two columns on phones, six on wider screens. Square tiles are the on-stage portraits,
+   wide tiles the reception, and the first and last photographs run the full width. */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 8px;
+}
+.shot {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #1d070c;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .42);
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+.shot--wide, .shot--feature { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+.shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s cubic-bezier(.2, .7, .2, 1);
+}
+/* A gold edge, and a second hairline set inside the photograph like a mount */
+.shot::before, .shot::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: border-color .5s ease, opacity .5s ease, inset .7s cubic-bezier(.2, .7, .2, 1);
+}
+.shot::before { inset: 0; border: 1px solid rgba(233, 196, 106, .34); }
+.shot::after { inset: 3px; border: 1px solid rgba(255, 241, 194, .75); opacity: 0; }
+.shot--feature::after { inset: 9px; opacity: .5; }
+.shot:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+.shot:focus-visible::before { border-color: var(--gold); }
+.shot:focus-visible::after { inset: 8px; opacity: .85; }
+.shot--feature:focus-visible::after { inset: 13px; }
+@media (hover: hover) {
+  .shot:hover img { transform: scale(1.05); }
+  .shot:hover::before { border-color: var(--gold); }
+  .shot:hover::after { inset: 8px; opacity: .85; }
+  .shot--feature:hover::after { inset: 13px; }
+}
+
+.shot__cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 56px 24px 22px;
+  text-align: center;
+  font: 400 clamp(1.05rem, 4.6vw, 1.5rem)/1.2 var(--display);
+  letter-spacing: .02em;
+  color: var(--gold-light);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .7);
+  background: linear-gradient(180deg, transparent, rgba(18, 4, 10, .62) 48%, rgba(18, 4, 10, .9));
+  pointer-events: none;
+}
+.shot__cap small {
+  display: block;
+  margin-bottom: 6px;
+  font: 500 .6rem/1 var(--ui);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Tiles rise into place without the page's soft-focus blur, which is heavy across twenty photographs */
+.js .shot.reveal { transform: translateY(30px) scale(.985); filter: none; }
+.js .shot.reveal.is-in { transform: none; }
+
+/* The rest of the set stays folded until "View all" is pressed; without JavaScript everything shows */
+.js .gallery:not(.is-open) .shot--more { display: none; }
+
+/* ---------- Full-screen photo viewer ---------- */
+html.is-viewing { overflow: hidden; }
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--text);
+  background:
+    radial-gradient(80% 55% at 50% 42%, rgba(143, 15, 28, .42), transparent 72%),
+    rgba(12, 3, 7, .97);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.lightbox::backdrop { background: #0c0307; }
+.lightbox[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  animation: viewer-in .45s ease both;
+}
+.lightbox__stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: calc(64px + env(safe-area-inset-top)) 14px 6px;
+  cursor: zoom-out;
+  touch-action: pan-y pinch-zoom;
+}
+.lightbox__stage img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 1280px);
+  max-height: calc(100vh - 190px);
+  max-height: calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  border: 1px solid rgba(233, 196, 106, .55);
+  border-radius: 3px;
+  box-shadow: 0 0 0 7px rgba(18, 4, 10, .6), 0 0 0 8px rgba(233, 196, 106, .22), 0 40px 90px rgba(0, 0, 0, .65);
+  cursor: default;
+  opacity: 0;
+  transform: translateX(var(--from, 0)) scale(.985);
+  transition: opacity .4s ease, transform .6s cubic-bezier(.2, .7, .2, 1);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.lightbox__stage img.is-shown { opacity: 1; transform: none; }
+.lightbox__stage img.is-dragging { transition: none; }
+
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 5vw, 34px);
+  padding: 14px 16px calc(20px + env(safe-area-inset-bottom));
+}
+.lightbox__meta { min-width: 0; text-align: center; }
+.lightbox__meta small {
+  display: block;
+  font: 500 .58rem/1.4 var(--ui);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lightbox__meta b {
+  display: block;
+  margin-top: 3px;
+  font: 400 1.3rem/1.2 var(--display);
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--gold-light);
+}
+.lightbox__nav, .lightbox__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: var(--gold-light);
+  background: rgba(233, 196, 106, .06);
+  border: 1px solid rgba(233, 196, 106, .5);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.lightbox__close {
+  position: absolute;
+  z-index: 2;
+  top: calc(12px + env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  background: rgba(18, 4, 10, .6);
+}
+@media (hover: hover) {
+  .lightbox__nav:hover, .lightbox__close:hover { background: rgba(233, 196, 106, .18); border-color: var(--gold); }
+}
+.lightbox__nav:active { transform: scale(.94); }
+.lightbox__nav:focus-visible, .lightbox__close:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+@keyframes viewer-in { from { opacity: 0; } }
+
 /* RSVP: one block per evening */
 .rsvp-event {
   grid-column: 1 / -1;
@@ -107,6 +296,15 @@
   .program dd { font-size: .95rem; }
   .program dd small { font-size: .76rem; }
   .swatches { grid-template-columns: repeat(6, 1fr); max-width: 560px; }
+}
+@media (min-width: 700px) {
+  .gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .shot { grid-column: span 2; }
+  .shot--wide { grid-column: span 3; }
+  .shot--feature { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  .shot--feature img { object-position: 50% 62%; }
+  .shot__cap { padding: 80px 30px 28px; }
+  .shot__cap small { font-size: .66rem; }
 }
 @media (min-width: 820px) {
   .event + .event { padding-top: 20px; }
