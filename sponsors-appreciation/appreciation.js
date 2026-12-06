@@ -1,7 +1,7 @@
 /* =========================================================
    Binibining Sindangan 2026 — Sponsors' Appreciation Night
    The shared ../script.js runs the curtain, music and scroll effects;
-   this file only adds the two calendar buttons.
+   this file adds the timeline animation, the live marker and the calendar buttons.
    ========================================================= */
 
 (function calendar() {
@@ -54,4 +54,80 @@
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   });
+})();
+
+/* ---- Timeline: light each moment as it scrolls into view ---- */
+(function timeline() {
+  let waiting = [...document.querySelectorAll(".guide__item, li.guide__act")];
+  let queued = false;
+  // Light every row whose top has come above the lower part of the screen,
+  // including rows passed in one jump (a link, or a fast flick down the page).
+  function check() {
+    queued = false;
+    const line = window.innerHeight * 0.86;
+    let n = 0;
+    waiting = waiting.filter((el) => {
+      const top = el.getBoundingClientRect().top;
+      if (top > line) return true;
+      const delay = top < 0 ? 0 : n++ * 110;
+      setTimeout(() => el.classList.add("is-lit"), delay);
+      return false;
+    });
+    if (!waiting.length) {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    }
+  }
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(check);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  check();
+})();
+
+/* ---- Live on December 15: mark what is happening now ----
+   To preview, add ?preview=20:05 (Philippine time, 24-hour) to the address. */
+(function live() {
+  const DAY = "2026-12-15";
+  const END = new Date(DAY + "T22:45:00+08:00").getTime(); // a little after the recessional
+  const items = [...document.querySelectorAll(".guide__item[data-start]")].map((el) => ({
+    el,
+    at: new Date(DAY + "T" + el.dataset.start + ":00+08:00").getTime(),
+  }));
+  const banner = document.getElementById("guideLive");
+  const preview = /^\d{1,2}:\d{2}$/.test(new URLSearchParams(location.search).get("preview") || "")
+    ? new Date(DAY + "T" + new URLSearchParams(location.search).get("preview").padStart(5, "0") + ":00+08:00").getTime()
+    : null;
+  let current = null;
+
+  function tick() {
+    const now = preview || Date.now();
+    const on = now >= items[0].at && now < END;
+    const next = on ? items.filter((i) => i.at <= now).pop() : null;
+    if ((next && next.el) === current) return;
+    current = next && next.el;
+    document.querySelectorAll(".guide__now").forEach((b) => b.remove());
+    items.forEach((i) => {
+      i.el.classList.toggle("is-now", i.el === current);
+      i.el.classList.toggle("is-past", !!next && i.at < next.at);
+    });
+    banner.hidden = !current;
+    if (!current) return;
+    const title = current.querySelector("h3");
+    const badge = document.createElement("p");
+    badge.className = "guide__now";
+    badge.innerHTML = '<i aria-hidden="true"></i>Happening now';
+    title.before(badge);
+    banner.querySelector("b").textContent = title.textContent;
+  }
+
+  banner.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (current) current.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  tick();
+  if (!preview) setInterval(tick, 30000);
 })();

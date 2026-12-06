@@ -78,6 +78,60 @@ li.guide__act { margin-top: 10px; padding-top: 26px; border-top: 1px solid rgba(
 .guide ul li + li { margin-top: 3px; }
 .guide ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 4px; height: 1px; background: var(--gold); }
 
+/* ---- Timeline animation: each moment lights up as it scrolls into view ----
+   The bead ignites, the time and activity slide in from either side, and the
+   gold thread draws down to the next bead. Without JavaScript everything shows. */
+.js .guide__item { background: linear-gradient(rgba(233, 196, 106, .16), rgba(233, 196, 106, .16)) no-repeat calc(var(--time) + var(--gap) / 2) .55em / 1px 100%; }
+.js .guide__item:last-child, .js .guide__item:has(+ .guide__act) { background: none; }
+.js .guide__item::before { transform: scaleY(0); transform-origin: 50% 0; transition: transform .9s cubic-bezier(.5, 0, .2, 1) .3s; }
+.js .guide__item.is-lit::before { transform: none; }
+.js .guide__item::after { background: transparent; box-shadow: inset 0 0 0 1px rgba(233, 196, 106, .6); transition: background .3s ease, box-shadow .5s ease; }
+.js .guide__item.is-lit::after { background: var(--gold-light); box-shadow: 0 0 0 3px rgba(233, 196, 106, .22), 0 0 12px rgba(233, 196, 106, .7); animation: ignite .9s cubic-bezier(.2, .8, .2, 1) both; }
+.js .guide__item time, .js .guide__item > div { transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1), filter .7s ease; }
+.js .guide__item:not(.is-lit) time { opacity: 0; transform: translateX(-16px); }
+.js .guide__item:not(.is-lit) > div { opacity: 0; transform: translateX(22px); filter: blur(5px); }
+@keyframes ignite {
+  0% { transform: scale(.3); box-shadow: 0 0 0 0 rgba(255, 241, 194, .9), 0 0 0 rgba(233, 196, 106, 0); }
+  45% { transform: scale(1.7); box-shadow: 0 0 0 10px rgba(255, 241, 194, 0), 0 0 22px rgba(233, 196, 106, .9); }
+  100% { transform: none; box-shadow: 0 0 0 3px rgba(233, 196, 106, .22), 0 0 12px rgba(233, 196, 106, .7); }
+}
+/* The rule above "Program Proper" draws out from the centre */
+.js li.guide__act { position: relative; border-top-color: transparent; transition: opacity .8s ease, transform .8s ease; }
+.js li.guide__act::before { content: ""; position: absolute; inset: -1px 0 auto; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); transform: scaleX(0); transition: transform 1.2s cubic-bezier(.5, 0, .2, 1); }
+.js li.guide__act.is-lit::before { transform: none; }
+.js li.guide__act:not(.is-lit) { opacity: 0; transform: translateY(14px); }
+
+/* ---- Live on the night: what is happening now ---- */
+.guide__live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  margin: 0 0 22px;
+  padding: 10px 16px;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid rgba(233, 196, 106, .55);
+  border-radius: 999px;
+  background: rgba(18, 4, 10, .55);
+  box-shadow: 0 0 24px rgba(233, 196, 106, .16);
+}
+.guide__live i, .guide__now i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #ff5a4d; box-shadow: 0 0 10px #ff5a4d; animation: live 1.6s ease-in-out infinite; }
+.guide__live span, .guide__now { font: 600 .62rem/1 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+.guide__live b { flex-basis: 100%; font: 400 1.05rem/1.3 var(--display); color: #fff; }
+.guide__now { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+@keyframes live { 50% { opacity: .35; transform: scale(.8); } }
+
+.guide__item.is-past time, .guide__item.is-past > div { opacity: .45; }
+.guide__item.is-now h3 { font-size: 1.08rem; color: var(--gold-light); }
+.guide__item.is-now time { color: #fff; text-shadow: 0 0 14px rgba(233, 196, 106, .8); }
+.js .guide__item.is-now::after { animation: now 1.8s ease-out infinite; }
+@keyframes now {
+  0% { transform: scale(1.25); box-shadow: 0 0 0 0 rgba(255, 241, 194, .75), 0 0 14px rgba(233, 196, 106, .9); }
+  100% { transform: scale(1.25); box-shadow: 0 0 0 14px rgba(255, 241, 194, 0), 0 0 14px rgba(233, 196, 106, .9); }
+}
+
 @media (min-width: 560px) {
   .guide { --time: 7.5rem; --gap: 44px; padding: 34px 36px 36px; }
   .guide time { font-size: 1.1rem; }

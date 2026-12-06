@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="../assets/logo.png">
   <link rel="stylesheet" href="../styles.css?v=11">
   <link rel="stylesheet" href="../sponsors-night/night.css?v=7">
-  <link rel="stylesheet" href="appreciation.css?v=2">
+  <link rel="stylesheet" href="appreciation.css?v=3">
   <script>
     document.documentElement.classList.add('js', 'sealed');
     // Keep the address clean: /sponsors-appreciation/index.html shows as /sponsors-appreciation/
@@ -126,25 +126,26 @@
       </div>
 
       <div class="guide">
+        <a class="guide__live" id="guideLive" href="#program" hidden><i aria-hidden="true"></i><span>Happening now</span><b></b></a>
         <p class="guide__act guide__act--first reveal"><span>6:00 PM</span>Welcome Reception</p>
         <ol>
-          <li class="guide__item reveal"><time>6:00 –<br>7:00 PM</time><div><h3>Welcome Reception &amp; Fellowship</h3><ul><li>Arrival of sponsors, municipal officials and distinguished guests</li><li>Live musical entertainment</li><li>Pica-pica and coffee station</li><li>Social mingling</li></ul></div></li>
-          <li class="guide__item reveal"><time>6:30 PM</time><div><h3>Arrival of the 20 Binibinis</h3><ul><li>Meet, greet and mingle with sponsors</li></ul></div></li>
+          <li class="guide__item" data-start="18:00"><time>6:00 –<br>7:00 PM</time><div><h3>Welcome Reception &amp; Fellowship</h3><ul><li>Arrival of sponsors, municipal officials and distinguished guests</li><li>Live musical entertainment</li><li>Pica-pica and coffee station</li><li>Social mingling</li></ul></div></li>
+          <li class="guide__item" data-start="18:30"><time>6:30 PM</time><div><h3>Arrival of the 20 Binibinis</h3><ul><li>Meet, greet and mingle with sponsors</li></ul></div></li>
           <li class="guide__act"><span>7:00 PM</span>Program Proper</li>
-          <li class="guide__item reveal"><time>7:00 PM</time><div><h3>Opening Prayer</h3></div></li>
-          <li class="guide__item reveal"><time>7:05 PM</time><div><h3>Acknowledgment of Sponsors and Distinguished Guests</h3></div></li>
-          <li class="guide__item reveal"><time>7:10 PM</time><div><h3>Welcome Address and Message of Appreciation</h3><p class="guide__who">Hon. Mayor Glona G. Labadlabad</p></div></li>
-          <li class="guide__item reveal"><time>7:20 PM</time><div><h3>Dinner &amp; Musical Entertainment</h3></div></li>
-          <li class="guide__item reveal"><time>7:50 PM</time><div><h3>Special Musical Performance</h3><p class="guide__who">Reigning Queen Abbygail Balili</p></div></li>
-          <li class="guide__item reveal"><time>8:00 PM</time><div><h3>Presentation and Distribution of Gift Kits</h3><p class="guide__who">Mr. Dexter Regala</p></div></li>
-          <li class="guide__item reveal"><time>8:15 PM</time><div><h3>Distribution of Voting Sheets &amp; Presentation of Voting Mechanics</h3></div></li>
-          <li class="guide__item reveal"><time>8:20 PM</time><div><h3>Screening of the 20 Binibinis’ Promotional Videos</h3></div></li>
-          <li class="guide__item reveal"><time>9:10 PM</time><div><h3>Casting of Sponsors’ Votes</h3></div></li>
-          <li class="guide__item reveal"><time>9:15 PM</time><div><h3>Closing of Voting</h3></div></li>
-          <li class="guide__item reveal"><time>9:20 PM</time><div><h3>Official Commemorative Pictorial</h3><ul><li>Municipal Officials, Sponsors and the 20 Binibinis</li></ul></div></li>
-          <li class="guide__item reveal"><time>9:30 PM</time><div><h3>The Binibini Social</h3><ul><li>Special musical performances by selected Binibinis</li><li>Singing, dancing and fellowship together with our valued sponsors</li></ul></div></li>
-          <li class="guide__item reveal"><time>10:25 PM</time><div><h3>Closing Message of Appreciation</h3></div></li>
-          <li class="guide__item reveal"><time>10:30 PM</time><div><h3>Recessional</h3></div></li>
+          <li class="guide__item" data-start="19:00"><time>7:00 PM</time><div><h3>Opening Prayer</h3></div></li>
+          <li class="guide__item" data-start="19:05"><time>7:05 PM</time><div><h3>Acknowledgment of Sponsors and Distinguished Guests</h3></div></li>
+          <li class="guide__item" data-start="19:10"><time>7:10 PM</time><div><h3>Welcome Address and Message of Appreciation</h3><p class="guide__who">Hon. Mayor Glona G. Labadlabad</p></div></li>
+          <li class="guide__item" data-start="19:20"><time>7:20 PM</time><div><h3>Dinner &amp; Musical Entertainment</h3></div></li>
+          <li class="guide__item" data-start="19:50"><time>7:50 PM</time><div><h3>Special Musical Performance</h3><p class="guide__who">Reigning Queen Abbygail Balili</p></div></li>
+          <li class="guide__item" data-start="20:00"><time>8:00 PM</time><div><h3>Presentation and Distribution of Gift Kits</h3><p class="guide__who">Mr. Dexter Regala</p></div></li>
+          <li class="guide__item" data-start="20:15"><time>8:15 PM</time><div><h3>Distribution of Voting Sheets &amp; Presentation of Voting Mechanics</h3></div></li>
+          <li class="guide__item" data-start="20:20"><time>8:20 PM</time><div><h3>Screening of the 20 Binibinis’ Promotional Videos</h3></div></li>
+          <li class="guide__item" data-start="21:10"><time>9:10 PM</time><div><h3>Casting of Sponsors’ Votes</h3></div></li>
+          <li class="guide__item" data-start="21:15"><time>9:15 PM</time><div><h3>Closing of Voting</h3></div></li>
+          <li class="guide__item" data-start="21:20"><time>9:20 PM</time><div><h3>Official Commemorative Pictorial</h3><ul><li>Municipal Officials, Sponsors and the 20 Binibinis</li></ul></div></li>
+          <li class="guide__item" data-start="21:30"><time>9:30 PM</time><div><h3>The Binibini Social</h3><ul><li>Special musical performances by selected Binibinis</li><li>Singing, dancing and fellowship together with our valued sponsors</li></ul></div></li>
+          <li class="guide__item" data-start="22:25"><time>10:25 PM</time><div><h3>Closing Message of Appreciation</h3></div></li>
+          <li class="guide__item" data-start="22:30"><time>10:30 PM</time><div><h3>Recessional</h3></div></li>
         </ol>
       </div>
     </section>
@@ -197,8 +198,8 @@
     <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   </button>
 
-  <!-- The shared script runs the curtain, music, sparkles and scroll effects; appreciation.js adds the calendar buttons. -->
+  <!-- The shared script runs the curtain, music, sparkles and scroll effects; appreciation.js adds the timeline animation, the live "happening now" marker and the calendar buttons. -->
   <script src="../script.js?v=10" defer></script>
-  <script src="appreciation.js?v=1" defer></script>
+  <script src="appreciation.js?v=2" defer></script>
 </body>
 </html>
