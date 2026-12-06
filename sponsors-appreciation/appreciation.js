@@ -13,7 +13,7 @@
     description:
       "An Evening of Gratitude, Partnership and Celebration.\n" +
       "6:00 PM Welcome Reception and Fellowship. 7:00 PM Program Proper. 10:30 PM Recessional.\n" +
-      "Dress code: Modern Cocktail Elegance (Burgundy, Champagne, Taupe, Navy, Charcoal or Classic Black).\n" +
+      "Dress code: Modern Cocktail Elegance (Burgundy, Champagne, Taupe, Navy, Emerald, Charcoal or Classic Black).\n" +
       "Contact: (0915) 227 6737 / (065) 917 8385",
   };
   const stamp = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
