@@ -6,13 +6,14 @@
 
 const EVENTS = {
   night: {
-    name: "Sponsors’ Night",
-    title: "Sponsors' Night | Binibining Sindangan 2026",
-    start: "2026-12-15T19:00:00+08:00", // 7:00 PM Philippine Time
-    end: "2026-12-15T22:00:00+08:00",   // assumed 3 hours; adjust if needed
+    name: "Sponsors’ Appreciation Night",
+    title: "Sponsors' Appreciation Night | Binibining Sindangan 2026",
+    start: "2026-12-15T18:00:00+08:00", // 6:00 PM welcome reception, Philippine Time
+    end: "2026-12-15T22:30:00+08:00",   // 10:30 PM recessional
     location: "3rd Floor, Municipal Building (beside the Mayor's Office), Sindangan, Zamboanga del Norte",
     description:
-      "Sponsors' Night with the Lovely 20 candidates.\n" +
+      "An Evening of Gratitude, Partnership and Celebration.\n" +
+      "6:00 PM Welcome Reception and Fellowship. 7:00 PM Program Proper. 10:30 PM Recessional.\n" +
       "Dress code: Modern Cocktail Elegance (Burgundy, Champagne, Taupe, Navy, Charcoal or Classic Black).\n" +
       "Contact: (0915) 227 6737 / (065) 917 8385",
   },
@@ -284,7 +285,7 @@ const EVENTS = {
     const going = data.night === "Yes";
     document.getElementById("thanksTitle").textContent = going ? "See you there!" : "Thank you!";
     document.getElementById("thanksText").textContent = going
-      ? "Your RSVP has been received. We look forward to seeing you at the Sponsors’ Night on December 15."
+      ? "Your RSVP has been received. We look forward to seeing you at the Sponsors’ Appreciation Night on December 15."
       : "Thank you for letting us know. We hope to see you at Binibining Sindangan 2026.";
     form.hidden = true;
     thanks.hidden = false;
