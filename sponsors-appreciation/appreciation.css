@@ -78,8 +78,6 @@ li.guide__act { margin-top: 10px; padding-top: 26px; border-top: 1px solid rgba(
 .guide ul li + li { margin-top: 3px; }
 .guide ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 4px; height: 1px; background: var(--gold); }
 
-.actions .btn--gold { flex-basis: 100%; }
-
 @media (min-width: 560px) {
   .guide { --time: 7.5rem; --gap: 44px; padding: 34px 36px 36px; }
   .guide time { font-size: 1.1rem; }
