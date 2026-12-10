@@ -10,15 +10,11 @@ const EVENTS = {
   preliminary: {
     file: "preliminary-night",
     title: "Preliminary Night | Binibining Sindangan 2026",
-    // The time is not announced yet. Once it is, fill these in (Philippine Time) and the
-    // time card and the calendar buttons appear on their own, for example:
-    //   time: "6:00 PM", start: "2026-12-17T18:00:00+08:00", end: "2026-12-17T22:00:00+08:00",
-    time: "",
-    start: "",
-    end: "",
-    location: VENUE,
+    start: "2026-12-17T19:00:00+08:00", // 7:00 PM Philippine Time
+    end: "2026-12-17T23:00:00+08:00",   // assumed 4 hours; adjust if needed
+    location: "Municipal Ground, Sindangan, Zamboanga del Norte",
     description:
-      "Preliminary Night: Festival Wear Competition, Talent Competition and Sponsors' Awards.\n" +
+      "Preliminary Night: Festival Wear Competition and Talent Competition.\n" +
       "Open to all.\n" +
       "Contact: (0915) 227 6737 / (065) 917 8385",
   },
@@ -40,15 +36,10 @@ const EVENTS = {
   const stamp = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const esc = (t) => t.replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n");
 
-  // A night without a set time shows no calendar buttons yet.
+  // A night without a set time shows no calendar buttons.
   document.querySelectorAll("[data-actions]").forEach((row) => {
     row.hidden = !EVENTS[row.dataset.actions].start;
   });
-  document.querySelectorAll("[data-time]").forEach((el) => {
-    const time = EVENTS[el.dataset.time].time;
-    if (time) el.textContent = time;
-  });
-
   document.querySelectorAll("[data-gcal]").forEach((link) => {
     const e = EVENTS[link.dataset.gcal];
     if (!e.start) return;
@@ -228,4 +219,20 @@ const EVENTS = {
       submitBtn.textContent = "Send RSVP";
     }
   });
+})();
+
+/* ---- Attire guide: the figures enter once the stage itself is in view ---- */
+(function attire() {
+  const stage = document.querySelector(".attire__stage");
+  if (!stage) return;
+  if (!("IntersectionObserver" in window)) return stage.classList.add("is-staged");
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (!entries[0].isIntersecting) return;
+      stage.classList.add("is-staged");
+      io.disconnect();
+    },
+    { threshold: 0.3 }
+  );
+  io.observe(stage);
 })();
