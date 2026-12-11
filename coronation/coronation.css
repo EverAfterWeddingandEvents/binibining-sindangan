@@ -104,15 +104,15 @@
     radial-gradient(70% 46% at 50% 58%, rgba(233, 196, 106, .2), transparent 72%),
     linear-gradient(180deg, rgba(143, 15, 28, .34), rgba(18, 4, 10, .7));
 }
-.attire h3 { margin: 6px 0 8px; padding: 0 20px; font: 400 clamp(1.5rem, 6.4vw, 2rem)/1.2 var(--display); }
-.attire__code { padding: 0 20px; font-size: .7rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-light); }
+.attire h3 { margin: 6px 0 10px; padding: 0 20px; font: 400 clamp(1.5rem, 6.4vw, 2rem)/1.2 var(--display); text-wrap: balance; }
+.attire__note { max-width: 46ch; margin: 0 auto; padding: 0 22px; font-size: .92rem; line-height: 1.65; color: var(--muted); text-wrap: pretty; }
 .attire__stage {
   container-type: inline-size;
   position: relative;
   width: min(100%, 560px);
   margin: 18px auto 0;
 }
-.attire__stage ul { position: relative; height: 122cqw; margin: 0; padding: 0; list-style: none; }
+.attire__stage ul { position: relative; height: 113cqw; margin: 0; padding: 0; list-style: none; }
 .attire__stage li {
   position: absolute;
   left: calc(var(--x) * 1%);
