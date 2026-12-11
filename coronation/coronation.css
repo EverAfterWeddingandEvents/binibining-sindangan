@@ -8,7 +8,7 @@
 .card { min-width: 0; }
 .card__value { overflow-wrap: anywhere; }
 
-/* Admission and seating notes for the ticketed night */
+/* Admission note for the ticketed night */
 .ticket {
   margin-top: 22px;
   padding: clamp(22px, 5vw, 34px);
@@ -20,6 +20,46 @@
 .ticket h3 { margin: 6px 0 12px; font: 400 clamp(1.4rem, 6vw, 1.9rem)/1.2 var(--display); }
 .ticket p { max-width: 50ch; margin: 0 auto; color: var(--text); font-size: .95rem; }
 .ticket p + p { margin-top: .7em; }
+
+/* Seating advisory: a notice, not an invitation panel. A solid gold band with a warning
+   mark heads it, so it reads as something to act on before the night. */
+.advisory {
+  margin-top: 22px;
+  overflow: hidden;
+  text-align: center;
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(233, 196, 106, .16), rgba(18, 4, 10, .66) 70%), var(--maroon);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .45), 0 0 26px rgba(233, 196, 106, .14);
+}
+.advisory__head {
+  padding: 16px 20px 14px;
+  color: var(--maroon);
+  background: linear-gradient(180deg, #fbe7a6, var(--gold) 55%, #d9ab49);
+}
+.advisory__head svg { display: block; margin: 0 auto 6px; }
+.advisory__kicker { font-size: .66rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; }
+.advisory__head h3 { margin: 2px 0 0; font: 400 clamp(1.4rem, 6vw, 1.9rem)/1.2 var(--display); letter-spacing: .02em; }
+.advisory__body { padding: clamp(20px, 5vw, 30px) clamp(20px, 5vw, 34px) clamp(22px, 5vw, 32px); }
+.advisory__body p { max-width: 50ch; margin: 0 auto; color: var(--text); font-size: .95rem; text-wrap: pretty; }
+.advisory__body p + p { margin-top: .8em; }
+.advisory__body strong { font-weight: 600; color: var(--gold-light); }
+.advisory__body .advisory__lead { font-size: 1.02rem; }
+/* It asks for attention without flashing: the warning mark pulses and a gold ring breathes
+   around the panel, while the words stay still so they can be read. */
+.advisory { animation: advisory-ring 2.4s ease-in-out infinite; }
+.advisory__head svg { animation: advisory-mark 2.4s ease-in-out infinite; transform-origin: 50% 60%; }
+@keyframes advisory-ring {
+  0%, 100% { box-shadow: 0 14px 34px rgba(0, 0, 0, .45), 0 0 0 0 rgba(233, 196, 106, 0), 0 0 26px rgba(233, 196, 106, .14); }
+  50% { box-shadow: 0 14px 34px rgba(0, 0, 0, .45), 0 0 0 4px rgba(233, 196, 106, .38), 0 0 40px rgba(233, 196, 106, .42); }
+}
+@keyframes advisory-mark {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: .55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .advisory, .advisory__head svg { animation: none; }
+}
 
 /* RSVP: the Coronation Night seat count and the small print under it */
 .rsvp-event__extra { display: grid; gap: 14px; }

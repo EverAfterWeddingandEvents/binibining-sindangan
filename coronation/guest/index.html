@@ -35,7 +35,7 @@
   <link rel="preload" as="image" href="../../assets/logo.png">
   <link rel="stylesheet" href="../../styles.css?v=11">
   <link rel="stylesheet" href="../../sponsors-night/night.css?v=4">
-  <link rel="stylesheet" href="../coronation.css?v=8">
+  <link rel="stylesheet" href="../coronation.css?v=10">
   <script>
     document.documentElement.classList.add('js', 'sealed');
     // Keep the address clean: /coronation/guest/index.html shows as /coronation/guest/
@@ -170,13 +170,18 @@
         <p>Please tell us how many seats you need in the RSVP below.</p>
       </div>
 
-      <div class="ticket reveal">
-        <p class="eyebrow">Coronation Night</p>
-        <h3 class="gold-text">Seating Advisory</h3>
-        <p>For everyone’s comfort and convenience, please be reminded that all seats are individually assigned according to your ticket number.</p>
-        <p>Kindly occupy only your designated seat. Should you need assistance locating your assigned seat, our ushers and authorized event personnel will be happy to assist you.</p>
-        <p>We respectfully request everyone to refrain from occupying seats other than those indicated on their tickets, as these are reserved for other guests.</p>
-        <p>Thank you for your cooperation in ensuring a smooth, orderly, and enjoyable coronation night for everyone.</p>
+      <div class="advisory reveal" role="note" aria-labelledby="seatingAdvisory">
+        <div class="advisory__head">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 1.9 20.5h20.2z"/><path d="M12 9.6v5.2"/><path d="M12 17.6v.1"/></svg>
+          <p class="advisory__kicker">Coronation Night</p>
+          <h3 id="seatingAdvisory">Seating Advisory</h3>
+        </div>
+        <div class="advisory__body">
+          <p class="advisory__lead">For everyone’s comfort and convenience, please be reminded that <strong>all seats are individually assigned according to your ticket number.</strong></p>
+          <p><strong>Kindly occupy only your designated seat.</strong> Should you need assistance locating your assigned seat, our ushers and authorized event personnel will be happy to assist you.</p>
+          <p>We respectfully request everyone to refrain from occupying seats other than those indicated on their tickets, as these are reserved for other guests.</p>
+          <p>Thank you for your cooperation in ensuring a smooth, orderly, and enjoyable coronation night for everyone.</p>
+        </div>
       </div>
 
       <div class="attire reveal">
