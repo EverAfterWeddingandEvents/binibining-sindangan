@@ -167,6 +167,10 @@
   max-width: none;
   filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .55));
 }
+/* The looks are not for saving: a long press, right-click or drag lands on the stage
+   instead of a picture, so no save, copy or share menu opens. */
+.attire__stage { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.attire__stage img { pointer-events: none; -webkit-user-drag: none; }
 /* The floor: the front row fades into the panel, and the motto sits on the fade */
 .attire::after {
   content: "";
