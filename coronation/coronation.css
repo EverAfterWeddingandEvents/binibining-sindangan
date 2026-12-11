@@ -8,7 +8,7 @@
 .card { min-width: 0; }
 .card__value { overflow-wrap: anywhere; }
 
-/* Admission note for the ticketed night */
+/* Admission and seating notes for the ticketed night */
 .ticket {
   margin-top: 22px;
   padding: clamp(22px, 5vw, 34px);
