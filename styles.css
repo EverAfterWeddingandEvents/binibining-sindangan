@@ -873,7 +873,7 @@ h1 .ch { display: inline-block; padding-bottom: .14em; margin-bottom: -.14em; }
 .seal-anim .host b { letter-spacing: .32em; }
 .seal-anim .host small { opacity: 0; transform: translateY(6px); }
 
-.host.is-seated img { opacity: 1; animation: seat .9s cubic-bezier(.2, .7, .2, 1); }
+.host.is-seated img { opacity: 1; animation: seat .7s ease-in-out .3s; }
 .js.opened .hero > .host.is-named {
   padding-right: 18px;
   transition: opacity 1.3s ease, transform 1.5s ease, filter 1.3s ease, padding 1.5s cubic-bezier(.6, 0, .2, 1);
@@ -892,7 +892,6 @@ h1 .ch { display: inline-block; padding-bottom: .14em; margin-bottom: -.14em; }
   filter: drop-shadow(0 0 18px rgba(246, 217, 139, .75));
   will-change: transform, opacity;
 }
-@keyframes seat {
-  0% { transform: scale(1.35); box-shadow: 0 0 0 0 rgba(246, 217, 139, .8); }
-  100% { transform: none; box-shadow: 0 0 0 16px rgba(246, 217, 139, 0); }
-}
+/* The badge's own seal takes over from the flying copy at the same size, then settles with one
+   soft swell once that copy has faded. No ring: a gold ring here flashed like a stray border. */
+@keyframes seat { 40% { transform: scale(1.12); } }
