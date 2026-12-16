@@ -146,6 +146,14 @@
 }
 .attire h3 { margin: 6px 0 10px; padding: 0 20px; font: 400 clamp(1.5rem, 6.4vw, 2rem)/1.2 var(--display); text-wrap: balance; }
 .attire__note { max-width: 46ch; margin: 0 auto; padding: 0 22px; font-size: .92rem; line-height: 1.65; color: var(--muted); text-wrap: pretty; }
+.attire__note + .attire__note { margin-top: 12px; }
+.attire__tagline { margin: -2px 0 12px; font-size: .68rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+.attire__who { display: grid; gap: 10px; max-width: 520px; margin: 16px auto; padding: 0 18px; }
+.attire__who > div { padding: 14px 16px; border: 1px solid rgba(233, 196, 106, .3); border-radius: 12px; background: rgba(18, 4, 10, .4); }
+.attire__who dt { font-size: .64rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+.attire__who dd { margin: 6px 0 0; font: 400 1.02rem/1.4 var(--display); color: #fff; text-wrap: balance; }
+.attire__thanks { font-style: italic; color: var(--gold-light); }
+@media (min-width: 560px) { .attire__who { grid-template-columns: 1fr 1fr; } }
 .attire__stage {
   container-type: inline-size;
   position: relative;
