@@ -1,5 +1,5 @@
 /* =========================================================
-   Binibining Sindangan 2026 — Preliminary & Coronation Night
+   Binibining Sindangan 2026 — Coronation Night & Sponsors' Dinner
    Runs after ../script.js, which provides RSVP_ENDPOINT, reduceMotion
    and goldBurst, plus the curtain and scroll effects.
    ========================================================= */
@@ -7,15 +7,15 @@
 const VENUE = "Sindangan People's Cultural and Sports Center, Sindangan, Zamboanga del Norte";
 
 const EVENTS = {
-  preliminary: {
-    file: "preliminary-night",
-    title: "Preliminary Night | Binibining Sindangan 2026",
-    start: "2026-12-17T19:00:00+08:00", // 7:00 PM Philippine Time
-    end: "2026-12-17T23:00:00+08:00",   // assumed 4 hours; adjust if needed
-    location: "Municipal Ground, Sindangan, Zamboanga del Norte",
+  dinner: {
+    file: "sponsors-dinner",
+    title: "Sponsors' Dinner | Binibining Sindangan 2026",
+    start: "2026-12-20T18:00:00+08:00", // 6:00 PM Philippine Time
+    end: "2026-12-20T19:00:00+08:00",   // until Coronation Night begins
+    location: "Viewdeck, " + VENUE,
     description:
-      "Preliminary Night: Festival Wear Competition and Talent Competition.\n" +
-      "Open to all.\n" +
+      "Sponsors' Dinner before the Coronation Night of Binibining Sindangan 2026.\n" +
+      "Limited to two (2) guests for each sponsor.\n" +
       "Contact: (0915) 227 6737 / (065) 917 8385",
   },
   coronation: {
@@ -87,8 +87,10 @@ const EVENTS = {
 })();
 
 /* ---- RSVP (guest page only) ----
-   Preliminary Night is open to all, so guests only say whether they are coming.
-   Coronation Night is by ticket, so guests also say how many seats they need. */
+   The Sponsors' Dinner is limited to two guests per sponsor; Coronation Night is by
+   ticket. For each, guests say whether they are coming and how many seats they need.
+   The Apps Script has no dinner columns, so the dinner answer travels at the start of
+   the Message column, and the old "Dec 17 Preliminary" column is sent as "No". */
 (function rsvp() {
   const form = document.getElementById("finalsForm");
   if (!form) return; // the public page (/coronation) has no RSVP; only the guest page (/coronation/guest) does
@@ -98,16 +100,16 @@ const EVENTS = {
   const seats = form.coronationSeats;
 
   const clamp = (input) => {
-    const n = Math.min(10, Math.max(1, parseInt(input.value, 10) || 1));
+    const n = Math.min(Number(input.max) || 10, Math.max(1, parseInt(input.value, 10) || 1));
     input.value = n;
     return n;
   };
 
-  // Coronation Night: the yes/no answer shows or hides the seat count.
+  // Each event: the yes/no answer shows or hides its seat count.
   form.querySelectorAll(".rsvp-event").forEach((block) => {
     const key = block.dataset.event;
     const extra = block.querySelector("[data-extra]");
-    if (!extra) return; // Preliminary Night has nothing more to ask
+    if (!extra) return;
     block.querySelectorAll('input[name="' + key + '"]').forEach((r) =>
       r.addEventListener("change", () => {
         extra.hidden = form[key].value !== "Yes";
@@ -168,11 +170,11 @@ const EVENTS = {
 
   function showThanks(data) {
     const going = [];
-    if (data.preliminary === "Yes") going.push("the Preliminary Night on December 17");
-    if (data.coronation === "Yes") going.push("the Coronation Night on December 20");
+    if (data.dinner === "Yes") going.push("the Sponsors’ Dinner at 6:00 PM");
+    if (data.coronation === "Yes") going.push("the Coronation Night at 7:00 PM");
     document.getElementById("thanksTitle").textContent = going.length ? "See you there!" : "Thank you!";
     document.getElementById("thanksText").textContent = going.length
-      ? "Your RSVP has been received. We look forward to seeing you at " + going.join(" and ") + "."
+      ? "Your RSVP has been received. We look forward to seeing you on December 20 at " + going.join(" and ") + "."
       : "Thank you for letting us know. We hope to see you at Binibining Sindangan 2026.";
     form.hidden = true;
     thanks.hidden = false;
@@ -188,18 +190,21 @@ const EVENTS = {
     if (!validate()) return;
     if (form.website.value) return; // spam trap filled: silently drop
 
-    const preliminary = form.preliminary.value;
+    const dinner = form.dinner.value;
     const coronation = form.coronation.value;
+    const dinnerNote =
+      "[Sponsors' Dinner: " + (dinner === "Yes" ? "Yes, " + clamp(form.dinnerSeats) + " pax" : "No") + "]";
+    const message = form.message.value.trim();
     const data = {
       form: "finals",
       name: form.name.value.trim(),
       company: form.company.value.trim(),
       phone: form.phone.value.trim(),
       email: form.email.value.trim(),
-      preliminary,
+      preliminary: "No", // Preliminary Night is over and no longer asked
       coronation,
       coronationSeats: coronation === "Yes" ? String(clamp(seats)) : "0",
-      message: form.message.value.trim(),
+      message: message ? dinnerNote + " " + message : dinnerNote,
     };
 
     submitBtn.disabled = true;
@@ -209,7 +214,7 @@ const EVENTS = {
       const out = await res.json();
       // An Apps Script that has not been updated yet would file this under the old gathering; treat that as a failure.
       if (!out.ok || out.form !== "finals") throw new Error(out.error || "Not saved");
-      showThanks(data);
+      showThanks({ dinner, coronation });
     } catch (err) {
       console.error("RSVP failed:", err);
       status.classList.add("is-error");

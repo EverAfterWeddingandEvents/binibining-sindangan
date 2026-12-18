@@ -1,0 +1,84 @@
+/* =========================================================
+   Binibining Sindangan 2026 — Coronation Night & Sponsors' Dinner (guest invitation)
+   A midnight-blue look, so this invitation is not mistaken for the crimson ones.
+   Loaded after ../../styles.css, ../../sponsors-night/night.css and ../coronation.css.
+   ========================================================= */
+
+.gala {
+  --ink: #050a18;
+  --maroon: #0c1a3c;
+  --crimson: #1b3a86;
+  --red: #2a55b8;
+  --muted: #b9c2d8;
+  --text: #eef1f8;
+}
+.gala body {
+  background:
+    radial-gradient(90% 55% at 15% 0%, rgba(42, 85, 184, .5), transparent 70%),
+    radial-gradient(70% 45% at 95% 30%, rgba(27, 58, 134, .5), transparent 70%),
+    radial-gradient(90% 50% at 10% 75%, rgba(27, 58, 134, .38), transparent 70%),
+    var(--ink);
+  background-attachment: fixed;
+}
+
+/* Curtain and cover card */
+.gala .curtain {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .45), transparent 22%, transparent 70%, rgba(0, 0, 0, .55)),
+    repeating-linear-gradient(90deg, #06102c 0, #17337a 34px, #0b1c4a 62px, #2249a6 96px, #06102c 132px);
+}
+.gala .cover__content { background: radial-gradient(120% 90% at 50% 0%, rgba(27, 58, 134, .92), rgba(5, 10, 24, .95)); }
+.cover__note { margin-top: -6px; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+
+/* Panels that were crimson */
+.gala .host { background: rgba(5, 10, 24, .5); }
+.gala .card,
+.gala .ticket,
+.gala .hosts,
+.gala .dress { background: linear-gradient(180deg, rgba(27, 58, 134, .36), rgba(5, 10, 24, .6)); }
+.gala .attire {
+  background:
+    radial-gradient(70% 46% at 50% 58%, rgba(233, 196, 106, .2), transparent 72%),
+    linear-gradient(180deg, rgba(27, 58, 134, .34), rgba(5, 10, 24, .72));
+}
+.gala .attire::after { background: linear-gradient(180deg, transparent, rgba(5, 10, 24, .82) 62%, #050a18); }
+.gala .attire__who > div { background: rgba(5, 10, 24, .4); }
+.gala .form, .gala .thanks, .gala .rsvp-event { background-color: rgba(5, 10, 24, .5); }
+.gala .music { background: radial-gradient(circle at 30% 25%, rgba(27, 58, 134, .95), rgba(5, 10, 24, .95)); }
+
+/* The evening at a glance: two stops joined by a gold thread */
+.evening { position: relative; display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.evening li { position: relative; }
+.evening li + li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: 1px;
+  height: 14px;
+  background: var(--gold);
+}
+.evening a {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 24px 18px 22px;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid rgba(233, 196, 106, .45);
+  border-radius: 14px;
+  background:
+    radial-gradient(80% 90% at 50% 0%, rgba(233, 196, 106, .14), transparent 70%),
+    linear-gradient(180deg, rgba(27, 58, 134, .4), rgba(5, 10, 24, .62));
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+.evening a:hover { border-color: var(--gold); box-shadow: 0 0 34px rgba(233, 196, 106, .18); }
+.evening time { font: 600 .68rem/1 var(--ui); letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+.evening b { margin-top: 6px; font: 400 clamp(1.5rem, 6.4vw, 1.9rem)/1.2 var(--display); background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.evening small { max-width: 34ch; font-size: .8rem; line-height: 1.5; color: var(--muted); }
+
+@media (min-width: 560px) {
+  .evening { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .evening li + li::before { left: -28px; top: 50%; width: 28px; height: 1px; }
+}
+.gala .footer__links li, .gala .advisory__body { background-color: rgba(5, 10, 24, .55); }
